@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useAppSelector } from '../../hooks/useAppSelector';
 import { ClipboardItem } from '@/shared/types';
 import styles from './AddItemModal.module.css';
@@ -9,18 +9,30 @@ interface AddItemModalProps {
 }
 
 const AddItemModal: React.FC<AddItemModalProps> = ({ onSave, onCancel }) => {
-  const { categories } = useAppSelector((state) => state.app);
+  const { categories, isLoading } = useAppSelector((state) => state.app);
+  
+  const availableCategories = categories.filter(cat => cat.id !== 'all');
   
   const [formData, setFormData] = useState({
     title: '',
     content: '',
-    category: categories[0]?.id || '',
+    category: availableCategories[0]?.id || '',
     contentType: 'text' as const,
     shortcut: '',
     useCount: 0,
   });
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+
+  // 确保在分类数据加载后更新默认分类
+  useEffect(() => {
+    if (availableCategories.length > 0 && !formData.category) {
+      setFormData(prev => ({
+        ...prev,
+        category: availableCategories[0].id
+      }));
+    }
+  }, [availableCategories, formData.category]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -61,6 +73,33 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ onSave, onCancel }) => {
     }
   };
 
+  // 如果没有可用分类，显示提示
+  if (availableCategories.length === 0) {
+    return (
+      <div className={styles.modalOverlay} onClick={onCancel}>
+        <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+          <div className={styles.header}>
+            <h2 className={styles.title}>无法添加内容</h2>
+            <button className={styles.closeButton} onClick={onCancel}>
+              ×
+            </button>
+          </div>
+          <div style={{ padding: '20px', textAlign: 'center' }}>
+            <p>请先创建一个分类，然后再添加内容。</p>
+            <button 
+              type="button" 
+              className={styles.saveButton}
+              onClick={onCancel}
+              style={{ marginTop: '20px' }}
+            >
+              确定
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.modalOverlay} onClick={onCancel}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
@@ -100,7 +139,7 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ onSave, onCancel }) => {
               className={`${styles.select} ${errors.category ? styles.error : ''}`}
             >
               <option value="">请选择分类</option>
-              {categories.filter(cat => cat.id !== 'all').map((category) => (
+              {availableCategories.map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
                 </option>
@@ -144,8 +183,12 @@ const AddItemModal: React.FC<AddItemModalProps> = ({ onSave, onCancel }) => {
             <button type="button" className={styles.cancelButton} onClick={onCancel}>
               取消
             </button>
-            <button type="submit" className={styles.saveButton}>
-              保存
+            <button 
+              type="submit" 
+              className={styles.saveButton}
+              disabled={isLoading}
+            >
+              {isLoading ? '保存中...' : '保存'}
             </button>
           </div>
         </form>

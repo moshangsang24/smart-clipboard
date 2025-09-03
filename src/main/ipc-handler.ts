@@ -92,10 +92,13 @@ export function setupIPC(): void {
 
   // 剪切板项目操作
   ipcMain.handle(IPC_CHANNELS.GET_ITEMS, async (_, categoryId?: string): Promise<IpcResponse<ClipboardItem[]>> => {
+    console.log('IPC: GET_ITEMS called with categoryId:', categoryId);
     try {
       const items = await dataService.getItems(categoryId);
+      console.log('IPC: GET_ITEMS returning', items.length, 'items');
       return { success: true, data: items };
     } catch (error) {
+      console.error('IPC: GET_ITEMS error:', error);
       return { success: false, error: (error as Error).message };
     }
   });
@@ -151,10 +154,13 @@ export function setupIPC(): void {
 
   // 分类操作
   ipcMain.handle(IPC_CHANNELS.GET_CATEGORIES, async (): Promise<IpcResponse<Category[]>> => {
+    console.log('IPC: GET_CATEGORIES called');
     try {
       const categories = await dataService.getCategories();
+      console.log('IPC: GET_CATEGORIES returning', categories.length, 'categories');
       return { success: true, data: categories };
     } catch (error) {
+      console.error('IPC: GET_CATEGORIES error:', error);
       return { success: false, error: (error as Error).message };
     }
   });

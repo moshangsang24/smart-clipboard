@@ -38,36 +38,35 @@
         window.global = window;
       }
       
-      // Provide a proper EventEmitter polyfill
-      class EventEmitter {
-        constructor() {
-          this.events = {};
-        }
-        
-        on(event, listener) {
-          if (!this.events[event]) {
-            this.events[event] = [];
-          }
-          this.events[event].push(listener);
-        }
-        
-        emit(event, ...args) {
-          if (this.events[event]) {
-            this.events[event].forEach(listener => listener(...args));
-          }
-        }
-        
-        removeListener(event, listener) {
-          if (this.events[event]) {
-            this.events[event] = this.events[event].filter(l => l !== listener);
-          }
-        }
+      // Provide a proper EventEmitter polyfill that works with webpack
+      function EventEmitter() {
+        this.events = {};
       }
       
+      EventEmitter.prototype.on = function(event, listener) {
+        if (!this.events[event]) {
+          this.events[event] = [];
+        }
+        this.events[event].push(listener);
+      };
+      
+      EventEmitter.prototype.emit = function(event, ...args) {
+        if (this.events[event]) {
+          this.events[event].forEach(listener => listener(...args));
+        }
+      };
+      
+      EventEmitter.prototype.removeListener = function(event, listener) {
+        if (this.events[event]) {
+          this.events[event] = this.events[event].filter(l => l !== listener);
+        }
+      };
+      
+      // Make sure EventEmitter is available globally for webpack
       window.EventEmitter = EventEmitter;
       
-      // Fix for 'require is not defined' error
-      if (typeof require === 'undefined') {
+      // Also make it available as a module for require()
+      if (typeof window.require === 'undefined') {
         window.require = function(module) {
           if (module === 'events') {
             return { EventEmitter: EventEmitter };
@@ -75,6 +74,9 @@
           return {};
         };
       }
+      
+      // Make sure it's available in global scope
+      window.global = window.global || window;
     </script>
     <noscript>你需要启用 JavaScript 来运行这个应用。</noscript>
     <div id="root">

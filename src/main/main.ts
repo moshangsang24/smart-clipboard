@@ -14,7 +14,11 @@ class SmartClipboardApp {
   private currentSettings: any = DEFAULT_SETTINGS;
 
   constructor() {
-    this.isDevelopment = false; // 暂时强制使用生产模式
+    this.isDevelopment = process.env.NODE_ENV === 'development' || process.argv.includes('--dev');
+    console.log('Smart Clipboard App starting...');
+    console.log('Development mode:', this.isDevelopment);
+    console.log('Process args:', process.argv);
+    console.log('NODE_ENV:', process.env.NODE_ENV);
     this.windowManager = new WindowManager();
     this.initialize();
   }
@@ -31,22 +35,36 @@ class SmartClipboardApp {
   }
 
   private async initialize(): Promise<void> {
+    console.log('Initialize method called');
+    console.log('App is ready?', app.isReady());
+    
     // 确保单实例运行
     if (!app.requestSingleInstanceLock()) {
+      console.log('Another instance is running, quitting');
       app.quit();
       return;
     }
 
     app.on('second-instance', () => {
+      console.log('Second instance detected');
       this.showMainWindow();
     });
 
+    console.log('Setting up app.whenReady() handler');
     app.whenReady().then(async () => {
+      console.log('App is ready, initializing...');
       await this.loadSettings();
+      console.log('Creating main window...');
       this.createMainWindow();
+      console.log('Creating tray...');
       await this.createTray();
+      console.log('Registering shortcuts...');
       this.registerGlobalShortcuts();
+      console.log('Setting up IPC...');
       this.setupIPC();
+      console.log('App initialization complete');
+    }).catch((error) => {
+      console.error('Error during app initialization:', error);
     });
 
     app.on('window-all-closed', () => {
@@ -81,9 +99,15 @@ class SmartClipboardApp {
         nodeIntegration: false,
         contextIsolation: true,
         enableRemoteModule: false,
+        webSecurity: this.isDevelopment ? false : true, // 开发模式下禁用，生产模式启用
         preload: path.join(__dirname, '../preload/preload.js'),
       },
     };
+
+    // 调试preload路径
+    const preloadPath = path.join(__dirname, '../preload/preload.js');
+    console.log('Preload path:', preloadPath);
+    console.log('Preload path exists:', require('fs').existsSync(preloadPath));
 
     // 设置窗口位置（如果已保存）
     if (this.currentSettings.windowPosition?.x !== undefined && this.currentSettings.windowPosition?.y !== undefined) {
@@ -99,7 +123,10 @@ class SmartClipboardApp {
       this.mainWindow.loadURL('http://localhost:3000').catch(err => {
         console.error('Failed to load development URL:', err);
       });
-      this.mainWindow.webContents.openDevTools();
+      // 延迟打开开发者工具，等页面加载完成
+      setTimeout(() => {
+        this.mainWindow?.webContents.openDevTools();
+      }, 1000);
     } else {
       this.mainWindow.loadFile(path.join(__dirname, '../renderer/index.html'));
     }
@@ -111,6 +138,14 @@ class SmartClipboardApp {
 
     this.mainWindow.webContents.on('did-finish-load', () => {
       console.log('Page loaded successfully');
+    });
+
+    this.mainWindow.webContents.on('dom-ready', () => {
+      console.log('DOM ready');
+    });
+
+    this.mainWindow.webContents.on('console-message', (event, level, message, line, sourceId) => {
+      console.log(`Renderer console [${level}]: ${message} (${sourceId}:${line})`);
     });
 
     // 窗口事件处理

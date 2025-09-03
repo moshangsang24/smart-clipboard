@@ -16,6 +16,7 @@ export class DataService {
 
   constructor() {
     console.log('Initializing DataService...');
+    console.log('DEFAULT_CATEGORIES:', DEFAULT_CATEGORIES);
     this.store = new Store<StoreSchema>({
       name: 'smart-clipboard-data',
       defaults: {
@@ -75,19 +76,26 @@ export class DataService {
   }
 
   private initialize(): void {
+    console.log('DataService.initialize called');
     // 检查数据版本并进行必要的迁移
     const currentVersion = this.store.get('version');
+    console.log('Current version:', currentVersion);
     if (!currentVersion) {
       this.store.set('version', '1.0.0');
     }
 
     // 确保默认分类存在
     const categories = this.store.get('categories');
+    console.log('Existing categories in store:', categories);
     if (categories.length === 0) {
+      console.log('No categories found, setting default categories');
       this.store.set('categories', DEFAULT_CATEGORIES.map(cat => ({
         ...cat,
         createdAt: new Date().toISOString(),
       })));
+      console.log('Default categories set');
+    } else {
+      console.log(`Found ${categories.length} existing categories`);
     }
   }
 

@@ -40,14 +40,30 @@ const initialState: AppState = {
 export const fetchItems = createAsyncThunk(
   'app/fetchItems',
   async (categoryId?: string) => {
-    return await window.electronAPI.getItems(categoryId);
+    console.log('fetchItems called with categoryId:', categoryId);
+    try {
+      const result = await window.electronAPI.getItems(categoryId);
+      console.log('fetchItems result:', result);
+      return result;
+    } catch (error) {
+      console.error('fetchItems error:', error);
+      throw error;
+    }
   }
 );
 
 export const fetchCategories = createAsyncThunk(
   'app/fetchCategories',
   async () => {
-    return await window.electronAPI.getCategories();
+    console.log('fetchCategories called');
+    try {
+      const result = await window.electronAPI.getCategories();
+      console.log('fetchCategories result:', result);
+      return result;
+    } catch (error) {
+      console.error('fetchCategories error:', error);
+      throw error;
+    }
   }
 );
 
@@ -180,8 +196,17 @@ const appSlice = createSlice({
       })
       
       // createItem
+      .addCase(createItem.pending, (state) => {
+        state.isLoading = true;
+        state.error = null;
+      })
       .addCase(createItem.fulfilled, (state, action) => {
+        state.isLoading = false;
         state.items.unshift(action.payload as ClipboardItem);
+      })
+      .addCase(createItem.rejected, (state, action) => {
+        state.isLoading = false;
+        state.error = action.error.message || 'Failed to create item';
       })
       
       // updateItem

@@ -13,6 +13,12 @@ export const useShortcuts = () => {
 
   useEffect(() => {
     const registerShortcuts = async () => {
+      // 检查electronAPI是否可用
+      if (!window.electronAPI || !window.electronAPI.registerShortcut || !window.electronAPI.unregisterShortcut) {
+        console.warn('electronAPI shortcut methods not available');
+        return;
+      }
+
       console.log('Registering shortcuts for', items.length, 'items');
       
       // 收集所有需要注册的快捷键
@@ -73,6 +79,12 @@ export const useShortcuts = () => {
       });
     };
 
+    // 检查electronAPI是否可用
+    if (!window.electronAPI || !window.electronAPI.onShortcutTriggered) {
+      console.warn('electronAPI.onShortcutTriggered not available');
+      return;
+    }
+
     const unsubscribe = window.electronAPI.onShortcutTriggered((itemId: string) => {
       const item = items.find(i => i.id === itemId);
       if (item) {
@@ -91,13 +103,15 @@ export const useShortcuts = () => {
   useEffect(() => {
     return () => {
       console.log('Cleaning up all registered shortcuts');
-      registeredShortcuts.current.forEach(async (_, shortcut) => {
-        try {
-          await window.electronAPI.unregisterShortcut(shortcut);
-        } catch (error) {
-          console.error(`Failed to unregister shortcut ${shortcut} on cleanup:`, error);
-        }
-      });
+      if (window.electronAPI && window.electronAPI.unregisterShortcut) {
+        registeredShortcuts.current.forEach(async (_, shortcut) => {
+          try {
+            await window.electronAPI.unregisterShortcut(shortcut);
+          } catch (error) {
+            console.error(`Failed to unregister shortcut ${shortcut} on cleanup:`, error);
+          }
+        });
+      }
       registeredShortcuts.current.clear();
     };
   }, []);

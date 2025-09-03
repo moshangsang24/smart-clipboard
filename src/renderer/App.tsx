@@ -17,8 +17,8 @@ import styles from './App.module.css';
 
 const App: React.FC = () => {
   const dispatch = useAppDispatch();
-  const { isLoading, error } = useAppSelector((state) => state.app);
-  const { toasts, removeToast, showError, showSuccess } = useToast();
+  const { isLoading, error, categories } = useAppSelector((state) => state.app);
+  const { toasts, removeToast } = useToast();
   const [isInitialized, setIsInitialized] = useState(false);
   const [showCategoryManager, setShowCategoryManager] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
@@ -29,23 +29,32 @@ const App: React.FC = () => {
   useEffect(() => {
     const initializeApp = async () => {
       try {
-        console.log('Starting app initialization...');
-        // 使用Promise.race添加超时机制
-        const initPromise = Promise.all([
+        console.log('React App: Starting app initialization...');
+        
+        // 等待electronAPI可用，最多等待3秒
+        let attempts = 0;
+        while (!window.electronAPI && attempts < 30) {
+          await new Promise(resolve => setTimeout(resolve, 100));
+          attempts++;
+        }
+        
+        if (!window.electronAPI) {
+          throw new Error('electronAPI not available after waiting');
+        }
+        
+        console.log('React App: electronAPI is now available');
+        
+        // 初始化数据
+        await Promise.all([
           dispatch(fetchCategories()).unwrap(),
           dispatch(fetchItems()).unwrap(),
         ]);
         
-        const timeoutPromise = new Promise((_, reject) => 
-          setTimeout(() => reject(new Error('Initialization timeout')), 5000)
-        );
-        
-        await Promise.race([initPromise, timeoutPromise]);
-        console.log('App initialization completed successfully');
+        console.log('React App: App initialization completed successfully');
         setIsInitialized(true);
       } catch (error) {
-        console.error('Failed to initialize app:', error);
-        setIsInitialized(true); // 即使出错也设置为已初始化，避免卡在加载界面
+        console.error('React App: Failed to initialize app:', error);
+        setIsInitialized(true); // 即使出错也设置为已初始化
       }
     };
 

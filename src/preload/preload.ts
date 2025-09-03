@@ -7,6 +7,26 @@ if (typeof (global as any) === 'undefined') {
   (global as any) = globalThis;
 }
 
+// Fix EventEmitter constructor issue for webpack dev server
+if (typeof (global as any).EventEmitter === 'undefined') {
+  (global as any).EventEmitter = class EventEmitter {
+    private events: { [key: string]: Function[] } = {};
+    
+    on(event: string, callback: Function) {
+      if (!this.events[event]) {
+        this.events[event] = [];
+      }
+      this.events[event].push(callback);
+    }
+    
+    emit(event: string, ...args: any[]) {
+      if (this.events[event]) {
+        this.events[event].forEach(callback => callback(...args));
+      }
+    }
+  };
+}
+
 // 定义暴露给渲染进程的API接口
 export interface ElectronAPI {
   // 剪切板项目操作
@@ -301,4 +321,7 @@ const electronAPI: ElectronAPI = {
 };
 
 // 将API暴露给渲染进程
+console.log('Preload: About to expose electronAPI to main world');
+console.log('Preload: electronAPI object:', electronAPI);
 contextBridge.exposeInMainWorld('electronAPI', electronAPI);
+console.log('Preload: electronAPI exposed successfully');

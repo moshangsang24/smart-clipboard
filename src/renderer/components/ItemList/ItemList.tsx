@@ -14,7 +14,7 @@ const ItemList: React.FC = () => {
   const [editingItem, setEditingItem] = useState<ClipboardItem | null>(null);
 
   const filteredItems = useMemo(() => {
-    let filtered = items;
+    let filtered = [...items]; // 创建副本避免修改原数组
 
     // 按分类过滤
     if (selectedCategoryId) {
@@ -40,8 +40,8 @@ const ItemList: React.FC = () => {
       }
     }
 
-    // 动态排序
-    return filtered.sort((a, b) => {
+    // 动态排序（创建副本避免修改原数组）
+    return [...filtered].sort((a, b) => {
       let comparison = 0;
       
       switch (sortBy) {
