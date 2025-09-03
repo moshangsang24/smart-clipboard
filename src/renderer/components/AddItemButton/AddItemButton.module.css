@@ -1,0 +1,43 @@
+.addButtonContainer {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.addButton {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-1);
+}
+
+.addButton:hover {
+  background-color: var(--accent-color-hover);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
+}
+
+.addButton:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-1);
+}
+
+.icon {
+  font-size: var(--font-size-lg);
+  line-height: 1;
+}
+
+.text {
+  font-size: var(--font-size-sm);
+}

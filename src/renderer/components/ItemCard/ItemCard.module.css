@@ -1,0 +1,227 @@
+.itemCard {
+  position: relative;
+  padding: var(--spacing-md);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-1);
+}
+
+.itemCard:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-2);
+  transform: translateY(-1px);
+}
+
+.itemCard.selected {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 2px var(--accent-color-light);
+}
+
+.itemCard.copying {
+  border-color: var(--warning-color);
+  background-color: var(--bg-secondary);
+  opacity: 0.8;
+  animation: pulse 1s infinite;
+}
+
+.itemCard.copied {
+  border-color: var(--success-color);
+  background-color: var(--success-color-light);
+  animation: flash 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+
+@keyframes flash {
+  0% { background-color: var(--success-color-light); }
+  50% { background-color: var(--success-color); }
+  100% { background-color: var(--success-color-light); }
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+  gap: var(--spacing-sm);
+}
+
+.title {
+  flex: 1;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: var(--line-height-tight);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  flex-shrink: 0;
+}
+
+.shortcut {
+  padding: 2px var(--spacing-xs);
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  border-radius: var(--radius-sm);
+  font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+}
+
+.useCount {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.content {
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}
+
+.category {
+  padding: 2px var(--spacing-xs);
+  background-color: var(--accent-color-light);
+  color: var(--accent-color);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.timestamp {
+  font-weight: 400;
+}
+
+.actions {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm);
+  display: flex;
+  gap: var(--spacing-xs);
+  background-color: var(--bg-primary);
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+}
+
+.itemCard:hover .actions,
+.itemCard.selected .actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.actionButton {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.actionButton:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+.actionButton:active {
+  transform: scale(0.95);
+}
+
+/* 网格视图卡片 */
+.itemCard.gridCard {
+  min-height: 180px;
+}
+
+/* 列表视图卡片 */
+.itemCard.listCard {
+  padding: var(--spacing-sm) var(--spacing-md);
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.listContent {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  flex: 1;
+}
+
+.listMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.listTitle {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-xs) 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listText {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  flex-shrink: 0;
+}
+
+.listMeta .category {
+  font-size: var(--font-size-xs);
+}
+
+.listMeta .shortcut {
+  font-size: 10px;
+}
+
+.listMeta .timestamp {
+  font-size: var(--font-size-xs);
+  color: var(--text-tertiary);
+}

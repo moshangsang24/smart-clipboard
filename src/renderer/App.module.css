@@ -1,0 +1,87 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.loading,
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  gap: 16px;
+}
+
+.loadingText,
+.errorText {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.retryButton {
+  padding: 8px 16px;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.retryButton:hover {
+  background-color: var(--accent-color-hover);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .app {
+    font-size: 14px;
+  }
+  
+  .main {
+    padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    font-size: 13px;
+  }
+  
+  .loadingText,
+  .errorText {
+    font-size: 14px;
+    text-align: center;
+    padding: 0 var(--spacing-md);
+  }
+  
+  .retryButton {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: 13px;
+  }
+}
+
+/* 高度较小的窗口适配 */
+@media (max-height: 600px) {
+  .main {
+    gap: var(--spacing-xs);
+  }
+}
+
+/* 超小窗口适配 */
+@media (max-width: 320px) {
+  .app {
+    font-size: 12px;
+  }
+}

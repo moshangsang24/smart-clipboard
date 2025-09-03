@@ -1,0 +1,60 @@
+.themeToggle {
+  display: flex;
+  background-color: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  gap: 2px;
+}
+
+.themeOption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.themeOption:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.themeOption.active {
+  background-color: var(--accent-color);
+  color: white;
+  box-shadow: var(--shadow-1);
+}
+
+.themeOption.active:hover {
+  background-color: var(--accent-color-hover);
+}
+
+/* 响应式设计 */
+@media (max-width: 480px) {
+  .themeToggle {
+    gap: 1px;
+    padding: 1px;
+  }
+  
+  .themeOption {
+    width: 24px;
+    height: 20px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 320px) {
+  .themeOption {
+    width: 22px;
+    height: 18px;
+    font-size: 11px;
+  }
+}

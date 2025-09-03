@@ -1,0 +1,123 @@
+.toastContainer {
+  position: fixed;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  max-width: 400px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+  font-size: var(--font-size-sm);
+  min-width: 200px;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.3s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast.success {
+  border-color: var(--success-color);
+  background-color: var(--success-color-light);
+}
+
+.toast.error {
+  border-color: var(--error-color);
+  background-color: var(--error-color-light);
+}
+
+.toast.warning {
+  border-color: var(--warning-color);
+  background-color: var(--bg-primary);
+}
+
+.toast.info {
+  border-color: var(--accent-color);
+  background-color: var(--accent-color-light);
+}
+
+.icon {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+.message {
+  flex: 1;
+  color: var(--text-primary);
+  line-height: var(--line-height-normal);
+  word-break: break-word;
+}
+
+.closeButton {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .toastContainer {
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    left: var(--spacing-md);
+    max-width: none;
+  }
+  
+  .toast {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-size: var(--font-size-xs);
+  }
+  
+  .icon {
+    font-size: 14px;
+  }
+  
+  .closeButton {
+    width: 18px;
+    height: 18px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .toastContainer {
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+    left: var(--spacing-sm);
+  }
+  
+  .toast {
+    padding: var(--spacing-sm);
+    min-width: auto;
+  }
+}

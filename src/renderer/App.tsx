@@ -1,0 +1,102 @@
+import React, { useEffect, useState } from 'react';
+import { useAppDispatch } from './hooks/useAppDispatch';
+import { useAppSelector } from './hooks/useAppSelector';
+import { useToast } from './hooks/useToast';
+import { useShortcuts } from './hooks/useShortcuts';
+import Header from './components/Header/Header';
+import SearchBar from './components/SearchBar/SearchBar';
+import CategoryTabs from './components/CategoryTabs/CategoryTabs';
+import SortControl from './components/SortControl/SortControl';
+import ItemList from './components/ItemList/ItemList';
+import AddItemButton from './components/AddItemButton/AddItemButton';
+import CategoryManager from './components/CategoryManager/CategoryManager';
+import SettingsModal from './components/SettingsModal/SettingsModal';
+import { ToastContainer } from './components/Toast/Toast';
+import { fetchCategories, fetchItems } from './store/slices/appSlice';
+import styles from './App.module.css';
+
+const App: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const { isLoading, error } = useAppSelector((state) => state.app);
+  const { toasts, removeToast, showError, showSuccess } = useToast();
+  const [isInitialized, setIsInitialized] = useState(false);
+  const [showCategoryManager, setShowCategoryManager] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
+  
+  // 初始化快捷键管理系统
+  useShortcuts();
+
+  useEffect(() => {
+    const initializeApp = async () => {
+      try {
+        console.log('Starting app initialization...');
+        // 使用Promise.race添加超时机制
+        const initPromise = Promise.all([
+          dispatch(fetchCategories()).unwrap(),
+          dispatch(fetchItems()).unwrap(),
+        ]);
+        
+        const timeoutPromise = new Promise((_, reject) => 
+          setTimeout(() => reject(new Error('Initialization timeout')), 5000)
+        );
+        
+        await Promise.race([initPromise, timeoutPromise]);
+        console.log('App initialization completed successfully');
+        setIsInitialized(true);
+      } catch (error) {
+        console.error('Failed to initialize app:', error);
+        setIsInitialized(true); // 即使出错也设置为已初始化，避免卡在加载界面
+      }
+    };
+
+    initializeApp();
+  }, [dispatch]);
+
+  // 只在真正加载中时显示加载界面
+  if (!isInitialized && isLoading) {
+    return (
+      <div className={styles.loading}>
+        <div className={styles.loadingText}>正在加载...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className={styles.error}>
+        <div className={styles.errorText}>加载失败: {error}</div>
+        <button 
+          className={styles.retryButton}
+          onClick={() => window.location.reload()}
+        >
+          重试
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.app}>
+      <Header 
+        onOpenCategoryManager={() => setShowCategoryManager(true)}
+        onOpenSettings={() => setShowSettings(true)}
+      />
+      <main className={styles.main}>
+        <SearchBar />
+        <CategoryTabs />
+        <SortControl />
+        <ItemList />
+        <AddItemButton />
+      </main>
+      {showCategoryManager && (
+        <CategoryManager onClose={() => setShowCategoryManager(false)} />
+      )}
+      {showSettings && (
+        <SettingsModal onClose={() => setShowSettings(false)} />
+      )}
+      <ToastContainer toasts={toasts} onRemove={removeToast} />
+    </div>
+  );
+};
+
+export default App;

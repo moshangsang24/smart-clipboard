@@ -1,0 +1,126 @@
+.itemList {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.listContainer {
+  flex: 1;
+  padding: var(--spacing-md) var(--spacing-lg);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* 网格视图 */
+.listContainer.gridView {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-gap: var(--spacing-md);
+  align-content: start;
+}
+
+/* 列表视图 */
+.listContainer.listView {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-2xl);
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.emptyDescription {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  max-width: 300px;
+  line-height: var(--line-height-relaxed);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .listContainer {
+    padding: var(--spacing-sm) var(--spacing-md);
+    gap: var(--spacing-xs);
+  }
+  
+  .emptyState {
+    padding: var(--spacing-xl);
+  }
+  
+  .emptyIcon {
+    font-size: 40px;
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .emptyTitle {
+    font-size: var(--font-size-md);
+  }
+  
+  .emptyDescription {
+    font-size: var(--font-size-xs);
+    max-width: 250px;
+  }
+}
+
+@media (max-width: 480px) {
+  .listContainer {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-xs);
+  }
+  
+  .emptyState {
+    padding: var(--spacing-lg);
+  }
+  
+  .emptyIcon {
+    font-size: 32px;
+    margin-bottom: var(--spacing-sm);
+  }
+  
+  .emptyTitle {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--spacing-xs);
+  }
+  
+  .emptyDescription {
+    font-size: var(--font-size-xs);
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 320px) {
+  .listContainer {
+    padding: var(--spacing-xs);
+  }
+  
+  .emptyIcon {
+    font-size: 28px;
+  }
+  
+  .emptyDescription {
+    max-width: 150px;
+  }
+}
