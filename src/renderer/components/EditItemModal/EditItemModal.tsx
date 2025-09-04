@@ -56,6 +56,11 @@ const EditItemModal: React.FC<EditItemModalProps> = ({
       return `快捷键已被"${conflictItem.title}"使用`;
     }
 
+    // 如果快捷键没有变化，不需要检查系统级冲突
+    if (item.shortcut === shortcut.trim()) {
+      return null;
+    }
+
     // 检查系统级快捷键冲突
     try {
       const isAvailable = await window.electronAPI.isShortcutAvailable(shortcut.trim());
@@ -68,7 +73,7 @@ const EditItemModal: React.FC<EditItemModalProps> = ({
     }
 
     return null;
-  }, [items, item.id]);
+  }, [items, item.id, item.shortcut]);
 
   // 验证快捷键格式
   const isValidShortcutFormat = (shortcut: string): boolean => {

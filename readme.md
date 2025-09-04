@@ -42,28 +42,19 @@
 
 ---
 
-## 🖼️ 截图预览
+## 🖼️ 用户界面
 
 <div align="center">
 
 ### 主界面
-![主界面](https://via.placeholder.com/600x400/f8f9fa/6c757d?text=Main+Interface)
+![主界面](imgs/main.png)
 
 ### 设置界面
-![设置界面](https://via.placeholder.com/600x400/f8f9fa/6c757d?text=Settings+Modal)
+![设置界面](imgs/setting.png)
 
 </div>
 
----
-
-## 📦 安装使用
-
-### 系统要求
-- **macOS**: 10.14 或更高版本
-- **Windows**: Windows 10 或更高版本  
-- **Linux**: Ubuntu 18.04 或等效版本
-- **内存**: 256MB RAM (推荐 512MB)
-- **存储**: 100MB 可用空间
+## 使用方法
 
 ### 下载安装
 
@@ -154,32 +145,17 @@ npm run dist:linux  # Linux
 
 ---
 
-## 🤝 贡献指南
 
-欢迎提交问题报告和功能请求！
-
-### 如何贡献
-1. Fork 项目仓库
-2. 创建功能分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 创建 Pull Request
-
-### 问题反馈
-- [🐛 Bug 报告](https://github.com/moshangsang24/smart-clipboard/issues/new?template=bug_report.md)
-- [💡 功能建议](https://github.com/moshangsang24/smart-clipboard/issues/new?template=feature_request.md)
-
----
 
 ## 📄 许可证
 
-本项目采用 MIT 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
+本项目采用 Apach 2.0 许可证 - 查看 [LICENSE](LICENSE) 文件了解详情
 
 ---
 
 ## 🙏 致谢
 
-感谢所有为这个项目做出贡献的开发者和用户！
+感谢所有为这个项目做出贡献的项目！
 
 特别感谢：
 - [Electron](https://electronjs.org/) - 跨平台桌面应用框架

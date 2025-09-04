@@ -1,11 +1,11 @@
 {
   "name": "smart-clipboard",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "智能剪切板 - 专为学术写作和专业工作设计的跨平台剪切板管理应用",
   "main": "dist/main/main.js",
   "homepage": "https://github.com/moshangsang24/smart-clipboard",
   "author": "yifan <liuyifan731@163.com>",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "private": true,
   "scripts": {
     "dev": "concurrently \"npm run dev:renderer\" \"npm run dev:main\" \"npm run dev:preload\"",
@@ -29,7 +29,8 @@
   },
   "build": {
     "productName": "Smart Clipboard",
-    "appId": "com.yourcompany.smart-clipboard",
+    "icon": "assets/icons/icon.png",
+    "appId": "com.personal.smart-clipboard",
     "directories": {
       "output": "release"
     },

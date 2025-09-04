@@ -6,9 +6,11 @@ import styles from './Header.module.css';
 interface HeaderProps {
   onOpenCategoryManager?: () => void;
   onOpenSettings?: () => void;
+  onToggleSearchBar?: () => void;
+  isSearchBarVisible?: boolean;
 }
 
-const Header: React.FC<HeaderProps> = ({ onOpenCategoryManager, onOpenSettings }) => {
+const Header: React.FC<HeaderProps> = ({ onOpenCategoryManager, onOpenSettings, onToggleSearchBar, isSearchBarVisible = true }) => {
   const [isAlwaysOnTop, setIsAlwaysOnTop] = useState(false);
   const { showToast } = useToast();
 
@@ -45,6 +47,15 @@ const Header: React.FC<HeaderProps> = ({ onOpenCategoryManager, onOpenSettings }
         <ThemeToggle />
       </div>
       <div className={styles.controls}>
+        {onToggleSearchBar && (
+          <button 
+            className={`${styles.controlButton} ${isSearchBarVisible ? styles.active : ''}`}
+            onClick={onToggleSearchBar}
+            title={isSearchBarVisible ? "隐藏搜索栏" : "显示搜索栏"}
+          >
+            🔍
+          </button>
+        )}
         {onOpenSettings && (
           <button 
             className={styles.controlButton}

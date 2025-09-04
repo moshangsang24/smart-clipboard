@@ -22,6 +22,7 @@ const App: React.FC = () => {
   const [isInitialized, setIsInitialized] = useState(false);
   const [showCategoryManager, setShowCategoryManager] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
+  const [isSearchBarVisible, setIsSearchBarVisible] = useState(true);
   
   // 初始化快捷键管理系统
   useShortcuts();
@@ -102,9 +103,11 @@ const App: React.FC = () => {
       <Header 
         onOpenCategoryManager={() => setShowCategoryManager(true)}
         onOpenSettings={() => setShowSettings(true)}
+        onToggleSearchBar={() => setIsSearchBarVisible(!isSearchBarVisible)}
+        isSearchBarVisible={isSearchBarVisible}
       />
       <main className={styles.main}>
-        <SearchBar />
+        {isSearchBarVisible && <SearchBar />}
         <CategoryTabs />
         <SortControl />
         <ItemList />
