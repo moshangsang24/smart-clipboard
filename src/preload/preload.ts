@@ -71,7 +71,7 @@ export interface ElectronAPI {
   onItemCreated: (callback: (item: ClipboardItem) => void) => () => void;
   onItemUpdated: (callback: (item: ClipboardItem) => void) => () => void;
   onItemDeleted: (callback: (id: string) => void) => () => void;
-  onShortcutTriggered: (callback: (itemId: string) => void) => () => void;
+  onShortcutTriggered: (callback: (data: { shortcut: string; itemId: string; itemTitle: string }) => void) => () => void;
   onSettingsUpdated: (callback: (settings: AppSettings) => void) => () => void;
 }
 
@@ -308,7 +308,7 @@ const electronAPI: ElectronAPI = {
   },
 
   onShortcutTriggered: (callback) => {
-    const handler = (_: any, itemId: string) => callback(itemId);
+    const handler = (_: any, data: { shortcut: string; itemId: string; itemTitle: string }) => callback(data);
     ipcRenderer.on(IPC_CHANNELS.SHORTCUT_TRIGGERED, handler);
     return () => ipcRenderer.removeListener(IPC_CHANNELS.SHORTCUT_TRIGGERED, handler);
   },

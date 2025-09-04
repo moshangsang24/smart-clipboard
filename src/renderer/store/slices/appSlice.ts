@@ -159,6 +159,11 @@ const appSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
+    updateSettings: (state, action: PayloadAction<Partial<AppSettings>>) => {
+      if (state.settings) {
+        state.settings = { ...state.settings, ...action.payload };
+      }
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -264,6 +269,6 @@ const appSlice = createSlice({
   },
 });
 
-export const { setSelectedCategory, setSearchQuery, setSelectedItem, setSortBy, setSortOrder, setTheme, setViewMode, clearError } = appSlice.actions;
+export const { setSelectedCategory, setSearchQuery, setSelectedItem, setSortBy, setSortOrder, setTheme, setViewMode, clearError, updateSettings } = appSlice.actions;
 
 export default appSlice.reducer;

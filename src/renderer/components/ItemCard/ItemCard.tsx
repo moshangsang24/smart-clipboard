@@ -148,8 +148,17 @@ const ItemCard: React.FC<ItemCardProps> = ({
       onMouseLeave={handleMouseLeave}
       title={getTitle()}
     >
-      <div className={styles.header}>
+      <div className={styles.titleRow}>
         <h3 className={styles.title}>{item.title}</h3>
+        <span className={styles.category} title="分类">
+          {item.category}
+        </span>
+      </div>
+      
+      <div className={styles.contentRow}>
+        <div className={styles.content}>
+          {truncateContent(item.content, viewMode === 'grid' ? 60 : 100)}
+        </div>
         <div className={styles.meta}>
           {item.shortcut && (
             <span className={styles.shortcut} title="快捷键">
@@ -184,19 +193,6 @@ const ItemCard: React.FC<ItemCardProps> = ({
           )}
         </div>
       )}
-      
-      <div className={styles.content}>
-        {truncateContent(item.content, viewMode === 'grid' ? 80 : 100)}
-      </div>
-      
-      <div className={styles.footer}>
-        <span className={styles.category} title="分类">
-          {item.category}
-        </span>
-        <span className={styles.timestamp} title="最后使用时间">
-          {item.lastUsed ? formatDate(item.lastUsed) : formatDate(item.createdAt)}
-        </span>
-      </div>
     </div>
   );
 };

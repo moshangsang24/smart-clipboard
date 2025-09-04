@@ -12,7 +12,7 @@ import AddItemButton from './components/AddItemButton/AddItemButton';
 import CategoryManager from './components/CategoryManager/CategoryManager';
 import SettingsModal from './components/SettingsModal/SettingsModal';
 import { ToastContainer } from './components/Toast/Toast';
-import { fetchCategories, fetchItems } from './store/slices/appSlice';
+import { fetchCategories, fetchItems, fetchSettings, updateSettings } from './store/slices/appSlice';
 import styles from './App.module.css';
 
 const App: React.FC = () => {
@@ -48,6 +48,7 @@ const App: React.FC = () => {
         await Promise.all([
           dispatch(fetchCategories()).unwrap(),
           dispatch(fetchItems()).unwrap(),
+          dispatch(fetchSettings()).unwrap(),
         ]);
         
         console.log('React App: App initialization completed successfully');
@@ -59,6 +60,18 @@ const App: React.FC = () => {
     };
 
     initializeApp();
+  }, [dispatch]);
+
+  // 监听设置更新事件
+  useEffect(() => {
+    const handleSettingsUpdated = (settings: any) => {
+      dispatch(updateSettings(settings));
+    };
+
+    // 监听来自主进程的设置更新事件
+    const cleanup = window.electronAPI?.onSettingsUpdated?.(handleSettingsUpdated);
+    
+    return cleanup;
   }, [dispatch]);
 
   // 只在真正加载中时显示加载界面

@@ -1,10 +1,10 @@
 {
   "name": "smart-clipboard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "智能剪切板 - 专为学术写作和专业工作设计的跨平台剪切板管理应用",
   "main": "dist/main/main.js",
   "homepage": "https://github.com/moshangsang24/smart-clipboard",
-  "author": "Your Name <your.email@example.com>",
+  "author": "yifan <liuyifan731@163.com>",
   "license": "MIT",
   "private": true,
   "scripts": {
@@ -57,7 +57,28 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "publisherName": "Smart Clipboard Developer",
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Smart Clipboard",
+      "artifactName": "${productName}-${version}-Setup.${ext}",
+      "deleteAppDataOnUninstall": true,
+      "displayLanguageSelector": false,
+      "multiLanguageInstaller": false,
+      "packElevateHelper": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "menuCategory": true,
+      "warningsAsErrors": false,
+      "installerSidebar": null,
+      "uninstallerSidebar": null
     },
     "linux": {
       "target": "AppImage",

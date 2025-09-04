@@ -85,15 +85,8 @@ export const useShortcuts = () => {
       return;
     }
 
-    const unsubscribe = window.electronAPI.onShortcutTriggered((itemId: string) => {
-      const item = items.find(i => i.id === itemId);
-      if (item) {
-        handleShortcutTriggered({
-          shortcut: item.shortcut || '',
-          itemId,
-          itemTitle: item.title
-        });
-      }
+    const unsubscribe = window.electronAPI.onShortcutTriggered((data: { shortcut: string; itemId: string; itemTitle: string }) => {
+      handleShortcutTriggered(data);
     });
 
     return unsubscribe;

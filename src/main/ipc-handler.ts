@@ -206,6 +206,13 @@ export function setupIPC(): void {
     try {
       await dataService.updateSettings(settings);
       
+      // 更新主进程的设置
+      const { getAppInstance } = require('./main');
+      const appInstance = getAppInstance();
+      if (appInstance) {
+        appInstance.updateSettings(settings);
+      }
+      
       // 通知主窗口设置已更新
       const allWindows = BrowserWindow.getAllWindows();
       allWindows.forEach(window => {
@@ -228,11 +235,14 @@ export function setupIPC(): void {
 
       const registered = globalShortcut.register(shortcut, async () => {
         try {
+          console.log(`Shortcut ${shortcut} triggered for item ${itemId}`);
           // 获取对应的内容项并复制到剪切板
           const itemsResponse = await dataService.getItems();
           const item = itemsResponse.find(item => item.id === itemId);
           if (item) {
+            console.log(`Found item: ${item.title}, content: "${item.content}"`);
             clipboard.writeText(item.content);
+            console.log(`Content copied to clipboard: "${item.content}"`);
             await dataService.incrementUseCount(itemId);
             
             // 通知渲染进程快捷键被触发
@@ -244,6 +254,8 @@ export function setupIPC(): void {
                 itemTitle: item.title
               });
             });
+          } else {
+            console.log(`Item with id ${itemId} not found`);
           }
         } catch (error) {
           console.error('Error handling shortcut:', error);

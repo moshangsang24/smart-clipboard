@@ -17,8 +17,8 @@
 /* 网格视图 */
 .listContainer.gridView {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  grid-gap: var(--spacing-md);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-gap: var(--spacing-sm);
   align-content: start;
 }
 

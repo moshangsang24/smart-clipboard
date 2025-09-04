@@ -304,7 +304,7 @@ class SmartClipboardApp {
     }
   }
 
-  private updateSettings(settings: any): void {
+  public updateSettings(settings: any): void {
     this.currentSettings = { ...this.currentSettings, ...settings };
     console.log('Settings updated:', this.currentSettings);
   }
@@ -432,4 +432,10 @@ class SmartClipboardApp {
 }
 
 // 启动应用
-new SmartClipboardApp();
+let appInstance: SmartClipboardApp;
+
+export function getAppInstance(): SmartClipboardApp {
+  return appInstance;
+}
+
+appInstance = new SmartClipboardApp();
